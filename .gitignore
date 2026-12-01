@@ -1,0 +1,28 @@
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Android / Gradle
+.gradle/
+**/build/
+local.properties
+*.iml
+
+# Web dependencies and build output
+node_modules/
+dist/
+
+# Recorded raw GPX files may contain private information
+data/gpx/*
+!data/gpx/README.md
+
+# Local Supabase CLI state
+supabase/.temp/
