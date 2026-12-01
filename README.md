@@ -22,15 +22,21 @@ Prerequisites: Docker Desktop with Docker Compose. No Supabase account is needed
    docker compose up --build -d
    ```
 
-3. Check the backend at <http://localhost:8000/health>. It should return `{"status":"ok"}`.
+3. Apply the initial database migration once:
 
-4. Run the tests:
+   ```powershell
+   Get-Content -Raw supabase\migrations\20261202000000_initial_tracking_schema.sql | docker compose exec -T db psql -U buskan -d buskan -v ON_ERROR_STOP=1
+   ```
+
+4. Check the backend at <http://localhost:8000/health>. It should return `{"status":"ok"}`.
+
+5. Run the tests:
 
    ```powershell
    docker compose run --build --rm backend pytest -q
    ```
 
-5. Stop the stack when finished:
+6. Stop the stack when finished:
 
    ```powershell
    docker compose down
@@ -44,7 +50,7 @@ Run `docker compose run --build --rm backend pytest -q` from the project root. T
 
 ## Planned build steps
 
-1. Add the database schema and Supabase policies.
+1. [x] Add the initial PostGIS schema and Supabase row-level security policies.
 2. Import recorded GPX routes and stop data from CSV.
 3. Add backend endpoints, route map-matching, and ETA logic.
 4. Build the Android rider tracker.
